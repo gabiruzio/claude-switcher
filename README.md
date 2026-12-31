@@ -20,16 +20,25 @@ Troca de conta no Claude desktop (Windows) com um clique, levando junto as sess�
 
 ## Instalar
 
-Precisa do Windows 11, do Claude desktop e do Python 3.12. Ainda não há .exe pronto para baixar. Na pasta do projeto, num PowerShell fora do Claude:
+Precisa do Windows 11 e do Claude desktop.
+
+1. Baixe o zip na página de [releases](https://github.com/gabiruzio/claude-switcher/releases/latest) e extraia.
+2. Dê dois cliques em `install.bat`.
+
+O programa não tem assinatura digital, então o Windows pode mostrar um aviso ao abrir. Ele fica em `%LOCALAPPDATA%\Programs\Claude Switcher`, com atalho no Menu Iniciar. Para atualizar, feche o app e instale a versão nova por cima.
+
+### A partir do código
+
+Precisa também do Python 3.12. Na pasta do projeto, num PowerShell fora do Claude:
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt -r requirements-build.txt
 .\build.bat
-powershell -ExecutionPolicy Bypass -File install.ps1
+.\install.bat
 ```
 
-Isso instala em `%LOCALAPPDATA%\Programs\Claude Switcher` e cria o atalho no Menu Iniciar. Para atualizar, feche o app e repita os dois últimos comandos. Para só rodar, sem instalar, use `run.bat`; o login pelo Google precisa da versão instalada.
+Para só rodar, sem instalar, use `run.bat`; o login pelo Google precisa da versão instalada.
 
 ## Usar
 
@@ -69,5 +78,6 @@ Trocar de conta fecha o Claude e para o que estiver rodando nele.
 | `app.py` | janela, em Dear ImGui |
 | `core.py` | contas, fechar e abrir o Claude, links |
 | `sessions.py` | sessões do Code entre contas |
-| `install.ps1` | instalação e registro do link `claude://` |
+| `install.bat`, `install.ps1` | instalação e registro do link `claude://` |
+| `tools/make_release.py` | monta o zip da release |
 | `tools/make_icon.py` | desenha o ícone (precisa de `pillow`) |

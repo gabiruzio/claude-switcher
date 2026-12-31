@@ -1,7 +1,9 @@
 # Installs the built app for this Windows user, with a Start menu shortcut.
 $ErrorActionPreference = 'Stop'
 $name = 'Claude Switcher'
-$from = Join-Path $PSScriptRoot "dist\$name"
+# In the release zip the app sits beside this script; in the source, build.bat puts it in dist.
+$from = Join-Path $PSScriptRoot $name
+if (-not (Test-Path "$from\$name.exe")) { $from = Join-Path $PSScriptRoot "dist\$name" }
 $to = Join-Path $env:LOCALAPPDATA "Programs\$name"
 $exe = Join-Path $to "$name.exe"
 if (-not (Test-Path "$from\$name.exe")) { throw 'Run build.bat first.' }
